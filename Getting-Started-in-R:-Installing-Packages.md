@@ -23,7 +23,7 @@ library(dslabs)
 * If you try to load a package with library(blahblah) and get a message like _Error in library(blahblah) : there is no package called 'blahblah'_, it means you need to install that package first with install.packages().
 * You can add the option dependencies = TRUE, which tells R to install the other things that are necessary for the package or packages to run smoothly. Otherwise, you may need to install additional packages to unlock the full functionality of a package.
 
-### Code 
+### Code: More Installing Packages & Looking at Installed Packages
 ```r
 install.packages("dslabs")  # to install a single package
 install.packages(c("tidyverse", "dslabs")） # to install two packages at the same time
