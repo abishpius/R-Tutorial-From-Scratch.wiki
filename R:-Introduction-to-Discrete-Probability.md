@@ -30,3 +30,16 @@ In R, applying the mean() function to a logical vector returns the proportion of
 
 * The probability distribution for a variable describes the probability of observing each possible outcome.
 * For discrete categorical variables, the probability distribution is defined by the proportions for each group.
+
+## Independence
+
+* Conditional probabilities compute the probability that an event occurs given information about dependent events. For example, the probability of drawing a second king given that the first draw is a king is: </br>
+**Pr(Card 2 is a king∣Card 1 is a king)=3/51**
+* If two events A and B are independent, **Pr(A∣B)=Pr(A)**.
+* To determine the probability of multiple events occurring, we use the multiplication rule.
+* The multiplication rule for independent events is: </br>
+**Pr(A and B and C)=Pr(A)×Pr(B)×Pr(C)**
+* The multiplication rule for dependent events considers the conditional probability of both events occurring: </br>
+**Pr(A and B)=Pr(A)×Pr(B∣A)**
+* We can expand the multiplication rule for dependent events to more than 2 events: </br>
+**Pr(A and B and C)=Pr(A)×Pr(B∣A)×Pr(C∣A and B)**
