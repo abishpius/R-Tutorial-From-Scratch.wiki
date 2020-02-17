@@ -25,3 +25,8 @@ prop.table(tab)    # view table of outcome proportions
 ```
 ### Sidenote: Mean function for probability
 In R, applying the mean() function to a logical vector returns the proportion of elements that are TRUE. When the mean function is applied, R coerces the logical values to numeric values, changing TRUE to 1 and FALSE to 0. The mean of the zeros and ones thus gives the proportion of TRUE values.
+
+## Probability Distributions
+
+* The probability distribution for a variable describes the probability of observing each possible outcome.
+* For discrete categorical variables, the probability distribution is defined by the proportions for each group.
