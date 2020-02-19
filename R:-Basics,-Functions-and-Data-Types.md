@@ -1,6 +1,6 @@
 ## Objects
 
-* To define a variable, we may use the assignment symbol, <-.
+* To define a variable, we may use the assignment symbol, **<-**.
 * There are two ways to see the value stored in a variable: (1) type the variable name into the console and hit Return, or (2) use the **print()** function by typing **print(variable_name)** and hitting Return.
 * Objects are things that are stored in named containers in R.  They can be variables, functions, etc.
 The **ls()** function shows the names of the objects saved in your workspace.
