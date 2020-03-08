@@ -16,3 +16,4 @@ one_poll_per_pollster %>%
 qt(0.975, 14)    # 14 = nrow(one_poll_per_pollster) - 1
 qnorm(0.975)
 ```
+![t-Distribution](https://accendoreliability.com/wp-content/uploads/2017/10/t-Distributions.png)
