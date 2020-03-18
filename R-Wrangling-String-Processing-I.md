@@ -1,11 +1,11 @@
 ## String Parsing
 * The most common tasks in string processing include:
- * extracting numbers from strings
- * removing unwanted characters from text
- * finding and replacing characters
- * extracting specific parts of strings
- * converting free form text to more uniform formats
- * splitting strings into multiple values
+  * extracting numbers from strings
+  * removing unwanted characters from text
+  * finding and replacing characters
+  * extracting specific parts of strings
+  * converting free form text to more uniform formats
+  * splitting strings into multiple values
 * The **stringr** package in the **tidyverse** contains string processing functions that follow a similar naming format (**str_functionname**) and are compatible with the pipe.
 
 ### Code: Read Data From Wiki
