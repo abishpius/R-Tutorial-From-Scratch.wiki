@@ -44,3 +44,74 @@ summary(fit)
 * Because they are derived from the samples, LSE are random variables. 
 * **β0** and **β1** appear to be normally distributed because the central limit theorem plays a role.
 * The t-statistic depends on the assumption that **ϵ** follows a normal distribution.
+
+### Code: LSE are Random Variables
+```R
+# Monte Carlo simulation
+B <- 1000
+N <- 50
+lse <- replicate(B, {
+  sample_n(galton_heights, N, replace = TRUE) %>% 
+    lm(son ~ father, data = .) %>% 
+    .$coef 
+})
+lse <- data.frame(beta_0 = lse[1,], beta_1 = lse[2,]) 
+
+# Plot the distribution of beta_0 and beta_1
+library(gridExtra)
+p1 <- lse %>% ggplot(aes(beta_0)) + geom_histogram(binwidth = 5, color = "black") 
+p2 <- lse %>% ggplot(aes(beta_1)) + geom_histogram(binwidth = 0.1, color = "black") 
+grid.arrange(p1, p2, ncol = 2)
+
+# summary statistics
+sample_n(galton_heights, N, replace = TRUE) %>% 
+  lm(son ~ father, data = .) %>% 
+  summary %>%
+  .$coef
+  
+lse %>% summarize(se_0 = sd(beta_0), se_1 = sd(beta_1))
+```
+
+## Advanced: LSE Theory
+Although interpretation is not straight-forward, it is also useful to know that the LSE can be strongly correlated, which can be seen using this code:
+```R
+lse %>% summarize(cor(beta_0, beta_1))
+```
+However, the correlation depends on how the predictors are defined or transformed. 
+</br>
+<br/> Here we standardize the father heights, which changes **xi** to **xi−x**.
+```R
+B <- 1000
+N <- 50
+lse <- replicate(B, {
+      sample_n(galton_heights, N, replace = TRUE) %>%
+      mutate(father = father - mean(father)) %>%
+      lm(son ~ father, data = .) %>% .$coef 
+})
+```
+Observe what happens to the correlation in this case:
+```R
+cor(lse[1,], lse[2,]) 
+```
+## Predicted Variables are Random Variables
+* The predicted value is often denoted as **Y** , which is a random variable. Mathematical theory tells us what the standard error of the predicted value is.
+* The **predict()** function in R can give us predictions directly.
+
+### Code: predict() Example
+```R
+# plot predictions and confidence intervals
+galton_heights %>% ggplot(aes(son, father)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+  
+# predict Y directly
+fit <- galton_heights %>% lm(son ~ father, data = .) 
+Y_hat <- predict(fit, se.fit = TRUE)
+names(Y_hat)
+
+# plot best fit line
+galton_heights %>%
+  mutate(Y_hat = predict(lm(son ~ father, data=.))) %>%
+  ggplot(aes(father, Y_hat))+
+  geom_line()
+```
