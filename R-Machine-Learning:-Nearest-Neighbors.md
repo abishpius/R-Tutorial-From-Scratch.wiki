@@ -60,7 +60,7 @@ image(1:28, 1:28, matrix(d_492, 28, 28))
 * To implement the algorithm, we can use the **knn3()** function from the **caret** package. There are two ways to call this function:
   1. We need to specify a formula and a data frame. The formula looks like this: **outcome∼predictor1+predictor2+predictor3**. The **predict()** function for knn3 produces a probability for each class.
   2. We can also call the function with the first argument being the matrix predictors and the second a vector of outcomes, like this:
-```R
+```R
 x <- as.matrix(mnist_27$train[,2:3])
 y <- mnist_27$train$y
 knn_fit <- knn3(x,y)
