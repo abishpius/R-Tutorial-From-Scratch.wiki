@@ -6,7 +6,7 @@
 * Bayes' rule: <br/>
 **p(x)=Pr(Y=1|X=x)= (fX|Y=1(X)Pr(Y=1))/(fX|Y=0(X)Pr(Y=0)+fX|Y=1(X)Pr(Y=1))** <br/>
 with **fX|Y=1** and **fX|Y=0** representing the distribution functions of the predictor **X** for the two classes **Y=1** and **Y=0**. 
-* The **Naive Bayes** approach is similar to the logistic regression prediction mathematically. However, we leave the demonstration to a more advanced text, such as The Elements of Statistical Learning by Hastie, Tibshirani, and Friedman.
+* The **Naive Bayes** approach is similar to the logistic regression prediction mathematically. To learn more read a more advanced text, such as [The Elements of Statistical Learning by Hastie, Tibshirani, and Friedman](https://web.stanford.edu/~hastie/Papers/ESLII.pdf).
 
 ### Code: Naive Bayes
 ```R
