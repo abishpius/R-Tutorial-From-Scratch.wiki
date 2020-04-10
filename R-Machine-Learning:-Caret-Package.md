@@ -2,7 +2,7 @@
 * The **caret** package helps provides a uniform interface and standardized syntax for the many different machine learning packages in R. Note that **caret** does not automatically install the packages needed.
 
 ### Caret Package Links
-[Available Models - http://topepo.github.io/caret/available-models.html](http://topepo.github.io/caret/available-models.html)
+[Available Models - http://topepo.github.io/caret/available-models.html](http://topepo.github.io/caret/available-models.html) <br/>
 [Train Model - http://topepo.github.io/caret/train-models-by-tag.html](http://topepo.github.io/caret/train-models-by-tag.html)
 
 ### Code: Caret Package
