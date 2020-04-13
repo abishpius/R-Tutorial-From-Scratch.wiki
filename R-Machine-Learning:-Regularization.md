@@ -1,7 +1,7 @@
 ## Regularization
 * To improve our results, we will use **regularization**. Regularization constrains the total variability of the effect sizes by penalizing large estimates that come from small sample sizes.
 * To estimate the  **b** ’s, we will now **minimize this equation**, which contains a penalty term: <br/>
-**1/N * ∑u,i(yu,i−μ−bi)2 + λ∑ib2i ** <br/>
+**1/N∑u,i(yu,i−μ−bi)2 + λ∑ib2i ** <br/>
 The first term is the mean squared error and the second is a penalty term that gets larger when many  **b** ’s are large. <br/>
 
 The values of  b  that minimize this equation are given by: <br/>
