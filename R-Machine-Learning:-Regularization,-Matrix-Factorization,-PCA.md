@@ -179,3 +179,125 @@ rmse_results <- bind_rows(rmse_results,
                                      RMSE = min(rmses)))
 rmse_results %>% knitr::kable()
 ```
+## Matrix Factorization
+* Our earlier models fail to account for an important source of variation related to the fact that groups of movies and groups of users have similar rating patterns. We can observe these patterns by studying the residuals and **converting our data into a matrix where each user gets a row and each movie gets a column**: <br/>
+**ru,i=yu,i−b^i−b^u** <br/>
+where  **yu,i**  is the entry in row  **u**  and column  **i** .
+* We can **factorize the matrix of residuals  r**  into a vector  **p**  and vector  **q** ,  **ru,i≈puqi** , allowing us to explain more of the variance using a model like this: <br/>
+**Yu,i=μ+bi+bu+puqi+ϵi,j**
+* Because our example is more complicated, we can use **two factors to explain the structure and two sets of coefficients to describe users**: <br/>
+**Yu,i=μ+bi+bu+pu,1q1,i+pu,2q2,i+ϵi,j**
+* To estimate factors using our data instead of constructing them ourselves, we can use **principal component analysis (PCA) or singular value decomposition (SVD)**.
+
+### Code: Matrix Factorization
+```R
+train_small <- movielens %>% 
+     group_by(movieId) %>%
+     filter(n() >= 50 | movieId == 3252) %>% ungroup() %>% #3252 is Scent of a Woman used in example
+     group_by(userId) %>%
+     filter(n() >= 50) %>% ungroup()
+
+y <- train_small %>% 
+     select(userId, movieId, rating) %>%
+     spread(movieId, rating) %>%
+     as.matrix()
+
+rownames(y)<- y[,1]
+y <- y[,-1]
+colnames(y) <- with(movie_titles, title[match(colnames(y), movieId)])
+
+y <- sweep(y, 1, rowMeans(y, na.rm=TRUE))
+y <- sweep(y, 2, colMeans(y, na.rm=TRUE))
+
+m_1 <- "Godfather, The"
+m_2 <- "Godfather: Part II, The"
+qplot(y[ ,m_1], y[,m_2], xlab = m_1, ylab = m_2)
+
+m_1 <- "Godfather, The"
+m_3 <- "Goodfellas"
+qplot(y[ ,m_1], y[,m_3], xlab = m_1, ylab = m_3)
+
+m_4 <- "You've Got Mail" 
+m_5 <- "Sleepless in Seattle" 
+qplot(y[ ,m_4], y[,m_5], xlab = m_4, ylab = m_5)
+
+cor(y[, c(m_1, m_2, m_3, m_4, m_5)], use="pairwise.complete") %>% 
+     knitr::kable()
+
+set.seed(1)
+options(digits = 2)
+Q <- matrix(c(1 , 1, 1, -1, -1), ncol=1)
+rownames(Q) <- c(m_1, m_2, m_3, m_4, m_5)
+P <- matrix(rep(c(2,0,-2), c(3,5,4)), ncol=1)
+rownames(P) <- 1:nrow(P)
+
+X <- jitter(P%*%t(Q))
+X %>% knitr::kable(align = "c")
+
+cor(X)
+
+t(Q) %>% knitr::kable(aling="c")
+
+P
+
+set.seed(1)
+options(digits = 2)
+m_6 <- "Scent of a Woman"
+Q <- cbind(c(1 , 1, 1, -1, -1, -1), 
+           c(1 , 1, -1, -1, -1, 1))
+rownames(Q) <- c(m_1, m_2, m_3, m_4, m_5, m_6)
+P <- cbind(rep(c(2,0,-2), c(3,5,4)), 
+           c(-1,1,1,0,0,1,1,1,0,-1,-1,-1))/2
+rownames(P) <- 1:nrow(X)
+
+X <- jitter(P%*%t(Q), factor=1)
+X %>% knitr::kable(align = "c")
+
+cor(X)
+
+t(Q) %>% knitr::kable(align="c")
+
+P
+
+six_movies <- c(m_1, m_2, m_3, m_4, m_5, m_6)
+tmp <- y[,six_movies]
+cor(tmp, use="pairwise.complete")
+```
+
+## SVD and PCA
+* You can think of **singular value decomposition (SVD)** as an algorithm that finds the vectors  **p**  and  **q**  that permit us to write the matrix of residuals  **r**  with  **m**  rows and  **n**  columns in the following way: <br/>
+**ru,i=pu,1q1,i+pu,2q2,i+...+pu,mqm,i** <br/>
+with the variability of these terms decreasing and the  **p** ’s uncorrelated to each other.
+* **SVD also computes the variabilities** so that we can know how much of the matrix’s total variability is explained as we add new terms.
+* The **vectors  q  are called the principal components** and the **vectors  p  are the user effects**. By using principal components analysis (PCA), matrix factorization can capture structure in the data determined by user opinions about movies.
+
+### Code: PCA SVD
+```R
+y[is.na(y)] <- 0
+y <- sweep(y, 1, rowMeans(y))
+pca <- prcomp(y)
+
+dim(pca$rotation)
+
+dim(pca$x)
+
+plot(pca$sdev)
+
+var_explained <- cumsum(pca$sdev^2/sum(pca$sdev^2))
+plot(var_explained)
+
+library(ggrepel)
+pcs <- data.frame(pca$rotation, name = colnames(y))
+pcs %>%  ggplot(aes(PC1, PC2)) + geom_point() + 
+     geom_text_repel(aes(PC1, PC2, label=name),
+                     data = filter(pcs, 
+                                   PC1 < -0.1 | PC1 > 0.1 | PC2 < -0.075 | PC2 > 0.1))
+
+pcs %>% select(name, PC1) %>% arrange(PC1) %>% slice(1:10)
+
+pcs %>% select(name, PC1) %>% arrange(desc(PC1)) %>% slice(1:10)
+
+pcs %>% select(name, PC2) %>% arrange(PC2) %>% slice(1:10)
+
+pcs %>% select(name, PC2) %>% arrange(desc(PC2)) %>% slice(1:10)
+```
